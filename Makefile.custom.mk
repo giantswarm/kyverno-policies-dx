@@ -32,3 +32,6 @@ dabs: generate
 install-cel-policies: ## Install the chart with the ValidatingPolicy (CEL) test values.
 	touch tests/cel/chainsaw/values.yaml
 	helm upgrade --install $(KYVERNO_POLICIES_APP_NAME) ./helm/$(KYVERNO_POLICIES_APP_NAME) --values ./tests/cel/chainsaw/values.yaml
+
+# Kyverno caches the API list when it starts, so the CRDs that the policies match must exist first.
+install-kyverno: install-extras
